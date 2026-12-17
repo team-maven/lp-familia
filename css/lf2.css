@@ -181,11 +181,12 @@ a { color: inherit; }
 
 /* FAQ */
 .faq { padding: var(--sec-half) 0; }
-.faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head photo" "list photo" "cta photo"; grid-template-rows: auto auto 1fr; column-gap: clamp(32px, 4vw, 72px); }
+.faq-grid { --faq-gap: clamp(32px, 4vw, 72px); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head ." "list ." "cta ."; grid-template-rows: auto auto 1fr; column-gap: var(--faq-gap); }
 .faq-head { grid-area: head; }
 .faq-list { grid-area: list; position: relative; z-index: 1; margin-top: clamp(36px, 4vw, 52px); }
-.faq-photo { grid-area: photo; position: relative; pointer-events: none; margin: 0 calc(-1 * var(--pad)) 0 -40px; min-height: 100%; }
-.faq-photo.is-fixed { min-height: 0; align-self: start; height: var(--faq-photo-h); }
+/* a foto fica fora do cálculo da grade (posição absoluta): assim nenhum navegador estica as linhas por causa dela. right 0 = borda da área com padding do .wrap (sangra até a margem) */
+.faq-photo { position: absolute; top: 0; bottom: 0; left: calc(50% + var(--faq-gap) / 2 - 40px); right: 0; margin: 0; pointer-events: none; }
+.faq-photo.is-fixed { bottom: auto; height: var(--faq-photo-h); }
 .faq-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .faq-cta { grid-area: cta; justify-self: start; align-self: end; margin-top: 36px; }
 .faq-list { border-top: 1px solid var(--line); }
@@ -212,7 +213,7 @@ a { color: inherit; }
   .step h3 { margin: 4px 0 0; font-size: clamp(22px, 6vw, 28px); }
   .step p { margin-top: 8px; font-size: 15px; }
   .faq-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "photo" "list" "cta"; grid-template-rows: none; }
-  .faq-photo { margin: 24px calc(-1 * var(--pad)) -12%; min-height: 0; }
+  .faq-photo { grid-area: photo; position: relative; inset: auto; margin: 24px calc(-1 * var(--pad)) -12%; }
   .faq-photo img { position: static; height: auto; }
   .faq-list { margin-top: 0; }
   .faq-cta { justify-self: stretch; margin-top: 28px; }
