@@ -438,9 +438,24 @@ html.cc-open .wa-fab { opacity: 0; transform: translateY(16px); pointer-events: 
   .wa-fab:hover .wa-fab-icon { background: var(--accent-hover); }
   .wa-fab:hover .wa-fab-label, .wa-fab:focus-visible .wa-fab-label { opacity: 1; transform: none; }
 }
+.wa-fab.peek .wa-fab-label { opacity: 1; transform: none; }
 @media (max-width: 600px) {
   .wa-fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
   .wa-fab-icon { width: 54px; height: 54px; }
-  .wa-fab-label { display: none; }
+  .wa-fab-label { height: 38px; padding: 0 12px; margin-right: 8px; font-size: 11px; letter-spacing: .08em; }
 }
-@media (prefers-reduced-motion: reduce) { .wa-fab, .wa-fab-label { transition: opacity .2s linear; transform: none; } }
+
+/* Pulso discreto: anéis saindo do botão flutuante e um halo leve nos botões principais.
+   Só transform/opacity/box-shadow em pseudo-elementos; desligado com movimento reduzido. */
+.wa-fab-icon { position: relative; }
+.wa-fab-icon::before, .wa-fab-icon::after { content: ""; position: absolute; inset: 0; border: 1px solid rgb(var(--accent-rgb) / .7); opacity: 0; pointer-events: none; }
+.wa-fab.is-on .wa-fab-icon::before, .wa-fab.is-on .wa-fab-icon::after { animation: lf-ring 3s cubic-bezier(.22, 1, .36, 1) infinite; }
+.wa-fab.is-on .wa-fab-icon::after { animation-delay: 1.5s; }
+@keyframes lf-ring { 0% { opacity: .7; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.45); } }
+.btn-pulse { position: relative; }
+.btn-pulse::after { content: ""; position: absolute; inset: 0; box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / .45); pointer-events: none; animation: lf-halo 3.6s ease-out infinite; }
+@keyframes lf-halo { 0% { box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / .45); } 45%, 100% { box-shadow: 0 0 0 12px rgb(var(--accent-rgb) / 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .wa-fab, .wa-fab-label { transition: opacity .2s linear; transform: none; }
+  .wa-fab-icon::before, .wa-fab-icon::after, .btn-pulse::after { animation: none !important; opacity: 0; }
+}

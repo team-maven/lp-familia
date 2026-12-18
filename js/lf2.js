@@ -89,7 +89,16 @@
     // com ?tema=, usa a mesma mensagem do botão do topo
     if (new URLSearchParams(location.search).get('tema')) fab.href = heroCta.href;
     let heroVisible = true, footVisible = false;
-    const sync = () => { const on = !heroVisible && !footVisible; fab.classList.toggle('is-on', on); fab.tabIndex = on ? 0 : -1; };
+    let peeked = false;
+    const sync = () => {
+      const on = !heroVisible && !footVisible;
+      fab.classList.toggle('is-on', on); fab.tabIndex = on ? 0 : -1;
+      // na 1ª vez que aparece, mostra "Falar com o Dr. Lucas" por 4s (igual à LP Saúde)
+      if (on && !peeked && !document.documentElement.classList.contains('cc-open')) {
+        peeked = true;
+        setTimeout(() => { fab.classList.add('peek'); setTimeout(() => fab.classList.remove('peek'), 4000); }, 1200);
+      }
+    };
     new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; sync(); }).observe(heroCta);
     if (foot) new IntersectionObserver(([e]) => { footVisible = e.isIntersecting; sync(); }, { threshold: 0.15 }).observe(foot);
     sync();
