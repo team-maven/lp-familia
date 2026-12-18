@@ -1,4 +1,4 @@
-/* Topo por anúncio (Google Ads): ?tema=inventario | cartorio | conflito | holding | planejamento | exterior
+/* Topo por anúncio (Google Ads): ?tema=inventario | cartorio | conflito | holding | planejamento
    Sem parâmetro (ou tema desconhecido), o topo fica como está no HTML.
    Roda logo depois do topo, antes da primeira pintura, para não "piscar" o título padrão.
    O tema também vai para o GA4 como lp_theme (bloco "Contexto da página" no <head>). */
@@ -15,8 +15,6 @@
                     msg: 'Olá, Dr. Lucas. Gostaria de saber se uma holding familiar faz sentido para o meu patrimônio.' },
     planejamento: { h1: ['Planeje', 'a sua', '<em>sucessão</em>'], lead: 'Testamento e doações em vida.' + L,
                     msg: 'Olá, Dr. Lucas. Gostaria de orientação sobre planejamento sucessório, testamento e doações em vida.' },
-    exterior:     { h1: ['Bens no', '<em>exterior?</em>'], lead: 'Trusts, offshores e investimentos.' + L,
-                    msg: 'Olá, Dr. Lucas. Gostaria de orientação sobre bens ou investimentos no exterior na sucessão.' },
   };
   const id = new URLSearchParams(location.search).get('tema');
   const t = temas[id];

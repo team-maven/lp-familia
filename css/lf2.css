@@ -121,7 +121,14 @@ a { color: inherit; }
 .svc.is-open .svc-body { grid-template-rows: 1fr; }
 .svc.is-open .svc-body p { opacity: 1; transform: none; transition-delay: .15s; }
 .svc.is-open .svc-body .btn { opacity: 1; transform: none; transition-delay: .25s, .25s, 0s; }
-@media (max-width: 1000px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.svc-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.svc { grid-column: span 2; }
+.svc:nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; } /* 5 cards: a 2ª linha fica centralizada */
+@media (max-width: 1000px) {
+  .svc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .svc:nth-child(4):nth-last-child(2) { grid-column: span 2; }
+  .svc:last-child:nth-child(odd) { grid-column: 2 / span 2; }
+}
 @media (max-width: 600px) {
   .svc-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: calc(-1 * var(--pad)); padding: 0 var(--pad) 6px; scroll-padding-inline: var(--pad); scrollbar-width: none; }
   .svc-grid::-webkit-scrollbar { display: none; }
