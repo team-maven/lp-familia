@@ -80,27 +80,21 @@
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   }
 }
-/* Botão flutuante do WhatsApp: aparece quando o botão do topo sai da tela e some no rodapé */
+/* Botão flutuante do WhatsApp: sempre visível; o rótulo "Falar com o Dr. Lucas" abre sozinho de tempos em tempos */
 {
   const fab = document.querySelector('.wa-fab');
   const heroCta = document.querySelector('.hero-ctas [data-wa]');
-  const foot = document.querySelector('.foot');
-  if (fab && heroCta && 'IntersectionObserver' in window) {
+  if (fab) {
     // com ?tema=, usa a mesma mensagem do botão do topo
-    if (new URLSearchParams(location.search).get('tema')) fab.href = heroCta.href;
-    let heroVisible = true, footVisible = false;
-    let peeked = false;
-    const sync = () => {
-      const on = !heroVisible && !footVisible;
-      fab.classList.toggle('is-on', on); fab.tabIndex = on ? 0 : -1;
-      // na 1ª vez que aparece, mostra "Falar com o Dr. Lucas" por 4s (igual à LP Saúde)
-      if (on && !peeked && !document.documentElement.classList.contains('cc-open')) {
-        peeked = true;
-        setTimeout(() => { fab.classList.add('peek'); setTimeout(() => fab.classList.remove('peek'), 4000); }, 1200);
-      }
+    if (heroCta && new URLSearchParams(location.search).get('tema')) fab.href = heroCta.href;
+    fab.classList.add('is-on');
+    const root = document.documentElement;
+    const peek = () => {
+      if (document.hidden || root.classList.contains('cc-open') || fab.matches(':hover')) return;
+      fab.classList.add('peek');
+      setTimeout(() => fab.classList.remove('peek'), 4000);
     };
-    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; sync(); }).observe(heroCta);
-    if (foot) new IntersectionObserver(([e]) => { footVisible = e.isIntersecting; sync(); }, { threshold: 0.15 }).observe(foot);
-    sync();
+    setTimeout(peek, 2500);          // 1ª vez: 2,5s depois de abrir a página
+    setInterval(peek, 20000);        // depois, a cada 20s
   }
 }

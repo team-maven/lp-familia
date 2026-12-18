@@ -423,6 +423,7 @@ a { color: inherit; }
 }
 
 /* ============ BOTÃO FLUTUANTE DO WHATSAPP ============
+   (18/12 14h: agora fica SEMPRE visível; só some com a barra de cookies aberta)
    Aparece depois que o botão do topo sai da tela; some quando o rodapé (que tem o próprio botão) aparece
    e enquanto a barra de cookies está aberta. Só opacidade e deslocamento (sem filtro, por causa do Safari). */
 .wa-fab { position: fixed; z-index: 60; right: clamp(16px, 2vw, 28px); bottom: calc(clamp(16px, 2vw, 28px) + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; color: var(--on-accent, #1a140e); text-decoration: none; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .35s var(--ease-out), transform .5s var(--ease-out); -webkit-tap-highlight-color: transparent; }
@@ -459,3 +460,7 @@ html.cc-open .wa-fab { opacity: 0; transform: translateY(16px); pointer-events: 
   .wa-fab, .wa-fab-label { transition: opacity .2s linear; transform: none; }
   .wa-fab-icon::before, .wa-fab-icon::after, .btn-pulse::after { animation: none !important; opacity: 0; }
 }
+
+/* espaço no fim do rodapé para o flutuante não cobrir os links */
+.foot { padding-bottom: 110px; }
+@media (max-width: 600px) { .foot { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
