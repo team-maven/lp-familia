@@ -24,6 +24,14 @@
       const open = !card.classList.contains('is-open');
       cards.forEach(c => c !== card && set(c, false));
       set(card, open);
+      // No celular os cards ficam num carrossel: ao abrir um card cortado, o carrossel desliza até ele
+      const grid = card.parentElement;
+      if (open && grid.scrollWidth > grid.clientWidth + 1) {
+        const pad = parseFloat(getComputedStyle(grid).scrollPaddingLeft) || 0;
+        const left = card.offsetLeft - grid.offsetLeft - pad;
+        const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        grid.scrollTo({ left, behavior: smooth ? 'smooth' : 'auto' });
+      }
     });
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cards.forEach(c => set(c, false)); });
