@@ -404,3 +404,13 @@ a { color: inherit; }
   .cc-actions .cc-btn { flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .cc-bar { transition: none; } }
+/* celulares estreitos: botão dentro do card aberto cabe inteiro, com a seta */
+@media (max-width: 400px) {
+  .svc-body .btn { padding: 0 14px; letter-spacing: .08em; gap: 8px; }
+}
+@media (max-width: 345px) {
+  .svc h3 { font-size: 23px; }
+  .svc-body .btn { font-size: 11px; }
+  .svc-body .btn svg { display: none; }
+  .svc-body p { font-size: 13px; line-height: 1.5; }
+}
