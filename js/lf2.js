@@ -80,3 +80,18 @@
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   }
 }
+/* Botão flutuante do WhatsApp: aparece quando o botão do topo sai da tela e some no rodapé */
+{
+  const fab = document.querySelector('.wa-fab');
+  const heroCta = document.querySelector('.hero-ctas [data-wa]');
+  const foot = document.querySelector('.foot');
+  if (fab && heroCta && 'IntersectionObserver' in window) {
+    // com ?tema=, usa a mesma mensagem do botão do topo
+    if (new URLSearchParams(location.search).get('tema')) fab.href = heroCta.href;
+    let heroVisible = true, footVisible = false;
+    const sync = () => { const on = !heroVisible && !footVisible; fab.classList.toggle('is-on', on); fab.tabIndex = on ? 0 : -1; };
+    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; sync(); }).observe(heroCta);
+    if (foot) new IntersectionObserver(([e]) => { footVisible = e.isIntersecting; sync(); }, { threshold: 0.15 }).observe(foot);
+    sync();
+  }
+}

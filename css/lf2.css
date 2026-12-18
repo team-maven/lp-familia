@@ -421,3 +421,26 @@ a { color: inherit; }
   .svc-body .btn svg { display: none; }
   .svc-body p { font-size: 13px; line-height: 1.5; }
 }
+
+/* ============ BOTÃO FLUTUANTE DO WHATSAPP ============
+   Aparece depois que o botão do topo sai da tela; some quando o rodapé (que tem o próprio botão) aparece
+   e enquanto a barra de cookies está aberta. Só opacidade e deslocamento (sem filtro, por causa do Safari). */
+.wa-fab { position: fixed; z-index: 60; right: clamp(16px, 2vw, 28px); bottom: calc(clamp(16px, 2vw, 28px) + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; color: var(--on-accent, #1a140e); text-decoration: none; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .35s var(--ease-out), transform .5s var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.wa-fab.is-on { opacity: 1; transform: none; pointer-events: auto; }
+html.cc-open .wa-fab { opacity: 0; transform: translateY(16px); pointer-events: none; }
+.wa-fab-icon { display: grid; place-items: center; width: 58px; height: 58px; background: var(--accent); box-shadow: 0 18px 36px -14px rgba(0, 0, 0, .75), 0 0 0 1px rgb(var(--accent-rgb) / .4); transition: background-color .25s ease, transform .2s ease; }
+.wa-fab-icon svg { width: 26px; height: 26px; }
+.wa-fab-label { margin-right: 10px; padding: 0 16px; height: 42px; display: grid; place-items: center; background: var(--surface-raised); border: 1px solid rgb(var(--accent-rgb) / .28); color: var(--ink); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; opacity: 0; transform: translateX(8px); pointer-events: none; transition: opacity .25s ease, transform .35s var(--ease-out); }
+.wa-fab:active .wa-fab-icon { transform: scale(.96); }
+.wa-fab:focus-visible { outline: none; }
+.wa-fab:focus-visible .wa-fab-icon { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .wa-fab:hover .wa-fab-icon { background: var(--accent-hover); }
+  .wa-fab:hover .wa-fab-label, .wa-fab:focus-visible .wa-fab-label { opacity: 1; transform: none; }
+}
+@media (max-width: 600px) {
+  .wa-fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .wa-fab-icon { width: 54px; height: 54px; }
+  .wa-fab-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .wa-fab, .wa-fab-label { transition: opacity .2s linear; transform: none; } }
